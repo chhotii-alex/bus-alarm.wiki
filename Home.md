@@ -2,7 +2,9 @@ Welcome to the bus-alarm wiki!
 
 ## Deployment
 
-Using this code requires obtaining API keys from the MBTA (https://www.mbta.com/developers/v3-api) and from Google (Google for "Google maps API key"), and then editing mbtakey.js and googkey.html respectively to put these keys into the code.
+Using this code requires obtaining API keys from the MBTA (https://www.mbta.com/developers/v3-api) and from Google (Google for "Google maps API key"), and then editing mbtakey.js and googkey.html respectively to put these keys into the code. Put your Google API key into an environment variable named GOOGLE_MAPS_KEY to make the makescript pick up the key and put it into the code.
+
+The makefile uses my include utility. You can find the source code for include here: https://github.com/chhotii-alex/include-tool
 
 This app does not require _anything_ server-side. After you run ./makescript you will have a file named mbta.html.
 These are the files that need to be copied onto your server:
@@ -17,8 +19,6 @@ You don't need a server, actually, since there isn't any server-side anything. I
 I've developed this mostly on Chrome, with some testing on Opera and Safari (Mac and iPhone). Testing on other browsers would be nice. Should work on reasonably recent (as of 2020) versions of Edge and Firefox; testing required (especially Edge). Definitely WILL NOT work on IE. IE does not support all kinds of nifty newer JavaScript and HTML features. It would be a slog to fix all the things that break on IE; and, with the end of support for Windows 7, who's using IE anymore anyway?
 
 ## Issues/ To-do's / things to think about
-
-My makescript is pretty lame. It uses cat, which is a pretty crude way to put together the production file. Ideally I would like something like the C preprocessor, but for html/css/js files, but I don't know offhand of a UNIX command with that functionality.
 
 I should perhaps make a demo version page. This would be just like the standard mbta.html, except that the data member of transitWatchVue would not be empty but would be pre-populated with a couple of examples. 
 
